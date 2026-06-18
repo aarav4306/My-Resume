@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aarav Singh | Interactive Portfolio & B.Tech CS CV</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                            900: '#312e81',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['Fira Code', 'Courier New', 'monospace']
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts & FontAwesome Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        .glass {
+            background: rgba(255, 255, 255, 0.45);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+        }
+        .dark .glass {
+            background: rgba(15, 23, 42, 0.65);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .glass-premium {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.05);
+        }
+        .dark .glass-premium {
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+        .dark ::-webkit-scrollbar-thumb { background: #334155; }
+        
+        /* Print styles for elegant PDF generation */
+        @media print {
+            body { background: white !important; color: black !important; }
+            .no-print { display: none !important; }
+            .print-only { display: block !important; }
+            .print-page { width: 100%; max-width: 800px; margin: 0 auto; color: #1a1a1a; font-family: 'Inter', sans-serif; font-size: 11pt; line-height: 1.5; }
+            .print-header { border-bottom: 2px solid #4f46e5; margin-bottom: 1.2rem; padding-bottom: 1rem;}
+            .print-section { margin-bottom: 1.2rem; }
+            .print-title { font-size: 14pt; font-weight: bold; color: #312e81; border-bottom: 1px solid #e0e7ff; margin-bottom: 0.5rem; padding-bottom: 0.2rem; text-transform: uppercase; }
+        }
+        .print-only { display: none; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen relative overflow-x-hidden selection:bg-brand-500 selection:text-white">
+
+<!-- Interactive Canvas Network (Background) -->
+<canvas id="interactiveCanvas" class="fixed inset-0 z-0 pointer-events-none no-print"></canvas>
+
+<!-- Website Content (Hidden on Print) -->
+<div class="relative z-10 flex flex-col min-h-screen no-print">
+
+    <!-- Navigation Bar -->
+    <header class="sticky top-4 z-50 w-full max-w-6xl mx-auto px-4">
+        <nav class="glass rounded-2xl px-6 py-4 flex items-center justify-between shadow-lg transition-all duration-300 border border-slate-200/50 dark:border-slate-800/50">
+            <div class="flex items-center space-x-3">
+                <div class="h-10 w-10 rounded-xl bg-gradient-to-br from-brand-500 to-indigo-600 flex items-center justify-center text-white font-extrabold text-xl shadow-md">AS</div>
+                <div>
+                    <h1 class="text-lg font-bold tracking-tight bg-gradient-to-r from-brand-600 to-indigo-500 dark:from-brand-400 dark:to-indigo-300 bg-clip-text text-transparent">Aarav Singh</h1>
+                    <p class="text-[10px] text-slate-500 dark:text-slate-400 uppercase tracking-widest font-mono font-bold">B.Tech CS</p>
+                </div>
+            </div>
+            
+            <div class="hidden md:flex items-center space-x-1 font-medium text-sm">
+                <a href="#about" class="px-4 py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all">About</a>
+                <a href="#terminal" class="px-4 py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all">CLI Console</a>
+                <a href="#skills" class="px-4 py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all">Skills</a>
+                <a href="#experience" class="px-4 py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all">Timeline</a>
+            </div>
+
+            <div class="flex items-center space-x-3">
+                <button onclick="toggleTheme()" class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 transition-all">
+                    <i id="theme-icon" class="fa-solid fa-moon"></i>
+                </button>
+                <button onclick="window.print()" class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 transition-all" title="Print/Export CV">
+                    <i class="fa-solid fa-print"></i>
+                </button>
+                <a href="#contact" class="hidden sm:inline-flex items-center space-x-2 bg-brand-600 hover:bg-brand-500 text-white font-medium text-sm px-4 py-2.5 rounded-xl transition-all">
+                    <span>Contact</span>
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 py-12 space-y-20 z-10">
+        
+        <!-- Hero Section -->
+        <section id="about" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center pt-4">
+            <div class="lg:col-span-7 space-y-6">
+                <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-xs font-semibold border border-emerald-500/20">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                    <span>Seeking Internships (2025/2026)</span>
+                </div>
+                
+                <h2 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight">
+                    Hi, I am <br>
+                    <span class="bg-gradient-to-r from-brand-600 via-indigo-500 to-sky-400 bg-clip-text text-transparent">Aarav Singh</span>
+                </h2>
+                
+                <h3 class="text-xl font-medium text-slate-600 dark:text-slate-300 font-mono">
+                    B. Tech. CS Student at MAIT <span class="animate-bounce text-brand-500 inline-block">_</span>
+                </h3>
+                
+                <div class="glass-premium p-6 rounded-2xl border-l-4 border-l-brand-500 space-y-3">
+                    <p class="font-bold flex items-center gap-2"><i class="fa-solid fa-bullseye text-brand-500"></i> Career Objective</p>
+                    <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                        Motivated Computer Science Engineering student with hands-on experience in web development & strong foundations in programming. Seeking to leverage technical skills, leadership experience, & problem-solving ability to contribute effectively in internship roles and industry projects.
+                    </p>
+                </div>
+            </div>
+
+            <div class="lg:col-span-5 relative group">
+                <div class="absolute -inset-1 bg-gradient-to-r from-brand-500 to-indigo-600 rounded-3xl blur-xl opacity-30 group-hover:opacity-40 transition duration-1000"></div>
+                <div class="relative glass-premium p-6 rounded-3xl space-y-6">
+                    <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-4">
+                        <div class="flex space-x-2"><span class="w-3 h-3 rounded-full bg-rose-500"></span><span class="w-3 h-3 rounded-full bg-amber-500"></span><span class="w-3 h-3 rounded-full bg-emerald-500"></span></div>
+                        <span class="text-xs font-mono text-slate-400">profile.json</span>
+                    </div>
+                    <div class="space-y-4 font-mono text-xs text-slate-600 dark:text-slate-300">
+                        <p><span class="text-indigo-500">const</span> developer = {</p>
+                        <p class="pl-4"><span class="text-sky-500">name:</span> <span class="text-amber-600">"Aarav Singh"</span>,</p>
+                        <p class="pl-4"><span class="text-sky-500">education:</span> <span class="text-amber-600">"B.Tech CS @ MAIT (2024-2028)"</span>,</p>
+                        <p class="pl-4"><span class="text-sky-500">cgpa:</span> <span class="text-emerald-500">7.4</span>,</p>
+                        <p class="pl-4"><span class="text-sky-500">internship:</span> <span class="text-amber-600">"Web Dev Intern @ Cantilever"</span>,</p>
+                        <p class="pl-4"><span class="text-sky-500">leadership:</span> <span class="text-amber-600">"Exec @ CSI Innowave Society"</span></p>
+                        <p><span class="text-indigo-500">};</span></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Terminal -->
+        <section id="terminal" class="space-y-4">
+            <h3 class="text-2xl font-bold tracking-tight">Interactive Console</h3>
+            <div class="w-full bg-slate-950 text-slate-100 rounded-2xl overflow-hidden shadow-2xl border border-slate-800 font-mono text-sm">
+                <div class="bg-slate-900 px-4 py-3 flex justify-between border-b border-slate-800">
+                    <div class="text-xs text-slate-400"><i class="fa-solid fa-terminal mr-2"></i> aarav-shell</div>
+                </div>
+                <div id="terminalBody" class="p-6 h-64 overflow-y-auto space-y-3">
+                    <div class="text-indigo-400">System booted. Type <span class="text-emerald-400 font-bold">help</span> to see commands.</div>
+                </div>
+                <div class="bg-slate-900/50 px-6 py-4 border-t border-slate-900 flex items-center">
+                    <span class="text-emerald-400 font-bold mr-2">aarav@mait:~$</span>
+                    <input type="text" id="terminalInput" class="bg-transparent text-slate-200 focus:outline-none flex-grow font-mono" placeholder="_" autocomplete="off">
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Grid -->
+        <section id="skills" class="space-y-6">
+            <div class="flex justify-between items-end">
+                <h3 class="text-2xl font-bold tracking-tight">Core Competencies</h3>
+                <div class="flex gap-2 text-xs font-semibold">
+                    <button onclick="filterSkills('all')" class="px-3 py-1.5 rounded bg-brand-500 text-white">All</button>
+                    <button onclick="filterSkills('prog')" class="px-3 py-1.5 rounded glass hover:bg-slate-200 dark:hover:bg-slate-800">Coding</button>
+                </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4" id="skillsGrid">
+                <!-- Prog -->
+                <div class="skill-card glass p-5 rounded-2xl flex items-start gap-4" data-cat="prog">
+                    <div class="h-10 w-10 bg-brand-500/10 text-brand-500 flex items-center justify-center rounded-lg text-lg"><i class="fa-solid fa-code"></i></div>
+                    <div>
+                        <h4 class="font-bold text-sm">Programming</h4>
+                        <p class="text-xs text-slate-500 mt-1">Java, C, C++, Python, HTML</p>
+                    </div>
+                </div>
+                <!-- Core -->
+                <div class="skill-card glass p-5 rounded-2xl flex items-start gap-4" data-cat="core">
+                    <div class="h-10 w-10 bg-emerald-500/10 text-emerald-500 flex items-center justify-center rounded-lg text-lg"><i class="fa-solid fa-laptop-code"></i></div>
+                    <div>
+                        <h4 class="font-bold text-sm">Core Tech Skills</h4>
+                        <p class="text-xs text-slate-500 mt-1">Web Development, Data Analytics</p>
+                    </div>
+                </div>
+                <!-- Soft -->
+                <div class="skill-card glass p-5 rounded-2xl flex items-start gap-4" data-cat="soft">
+                    <div class="h-10 w-10 bg-pink-500/10 text-pink-500 flex items-center justify-center rounded-lg text-lg"><i class="fa-solid fa-users"></i></div>
+                    <div>
+                        <h4 class="font-bold text-sm">Soft Skills</h4>
+                        <p class="text-xs text-slate-500 mt-1">Leadership, Teamwork, Communication, Problem Solving</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience & Education -->
+        <section id="experience" class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <!-- Experience -->
+            <div class="space-y-6">
+                <h4 class="text-lg font-bold text-indigo-500 border-b border-slate-200 dark:border-slate-800 pb-2"><i class="fa-solid fa-briefcase mr-2"></i> Experience</h4>
+                
+                <div class="glass p-5 rounded-2xl">
+                    <div class="flex justify-between items-start mb-2">
+                        <div>
+                            <h5 class="font-bold text-sm">Web Development Intern</h5>
+                            <p class="text-xs text-brand-600 dark:text-brand-400">Cantilever</p>
+                        </div>
+                        <span class="text-[10px] bg-slate-200 dark:bg-slate-800 px-2 py-1 rounded font-mono">2025 - Present</span>
+                    </div>
+                    <ul class="text-xs text-slate-600 dark:text-slate-400 list-disc pl-4 space-y-1">
+                        <li>Developing and maintaining web components using HTML, CSS, and JavaScript.</li>
+                        <li>Collaborating with senior developers on client-focused projects.</li>
+                        <li>Gaining hands-on exposure to modern web frameworks and real-world project cycles.</li>
+                    </ul>
+                </div>
+
+                <div class="glass p-5 rounded-2xl">
+                    <div class="flex justify-between items-start mb-2">
+                        <div>
+                            <h5 class="font-bold text-sm">Executive (Content Dept)</h5>
+                            <p class="text-xs text-brand-600 dark:text-brand-400">CSI Innowave Society</p>
+                        </div>
+                        <span class="text-[10px] bg-slate-200 dark:bg-slate-800 px-2 py-1 rounded font-mono">2025 - Present</span>
+                    </div>
+                    <ul class="text-xs text-slate-600 dark:text-slate-400 list-disc pl-4 space-y-1">
+                        <li>Create & Curate Content: Write posts, articles, and captions.</li>
+                        <li>Support Events & Campaigns: Develop promotional material and scripts.</li>
+                        <li>Maintain Quality: Proofread and track engagement.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Education -->
+            <div class="space-y-6">
+                <h4 class="text-lg font-bold text-indigo-500 border-b border-slate-200 dark:border-slate-800 pb-2"><i class="fa-solid fa-graduation-cap mr-2"></i> Education</h4>
+                
+                <div class="glass p-5 rounded-2xl border-l-4 border-l-brand-500">
+                    <div class="flex justify-between items-start mb-1">
+                        <h5 class="font-bold text-sm">B.Tech (CS) 1st Year</h5>
+                        <span class="text-[10px] font-bold text-emerald-500">7.4 CGPA</span>
+                    </div>
+                    <p class="text-xs text-slate-500 mb-2">Maharaja Agrasen Institute of Technology (GGSIPU)</p>
+                    <span class="text-[10px] bg-slate-200 dark:bg-slate-800 px-2 py-1 rounded font-mono">2024 - 2028</span>
+                </div>
+
+                <div class="glass p-5 rounded-2xl">
+                    <div class="flex justify-between items-start mb-1">
+                        <h5 class="font-bold text-sm">Class XII (CBSE)</h5>
+                        <span class="text-[10px] font-bold text-emerald-500">83%</span>
+                    </div>
+                    <p class="text-xs text-slate-500 mb-2">Delhi Public School, Rajnagar</p>
+                    <span class="text-[10px] bg-slate-200 dark:bg-slate-800 px-2 py-1 rounded font-mono">2024</span>
+                </div>
+
+                <div class="glass p-5 rounded-2xl">
+                    <div class="flex justify-between items-start mb-1">
+                        <h5 class="font-bold text-sm">Class X (CBSE)</h5>
+                        <span class="text-[10px] font-bold text-emerald-500">91%</span>
+                    </div>
+                    <p class="text-xs text-slate-500 mb-2">Delhi Public School, Rajnagar</p>
+                    <span class="text-[10px] bg-slate-200 dark:bg-slate-800 px-2 py-1 rounded font-mono">2022</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Achievements & Contact -->
+        <section id="contact" class="grid grid-cols-1 md:grid-cols-2 gap-8 pb-12">
+            <div class="space-y-4">
+                <h3 class="text-2xl font-bold tracking-tight">Achievements & Certifications</h3>
+                <div class="glass p-5 rounded-2xl">
+                    <ul class="text-sm space-y-3">
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-trophy text-amber-500 mt-1"></i>
+                            <div>
+                                <p class="font-bold">Hackathon Participation (2025)</p>
+                                <p class="text-xs text-slate-500">Applied web development & problem-solving skills.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-certificate text-brand-500 mt-1"></i>
+                            <div>
+                                <p class="font-bold">Deloitte: Data Analytics Simulation (2025)</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-certificate text-brand-500 mt-1"></i>
+                            <div>
+                                <p class="font-bold">Deloitte: Technology Consulting Simulation (2025)</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="space-y-4">
+                <h3 class="text-2xl font-bold tracking-tight">Contact Information</h3>
+                <div class="glass p-6 rounded-2xl flex flex-col justify-center items-center text-center space-y-4 h-[200px]">
+                    <div class="h-12 w-12 rounded-full bg-brand-500/10 flex items-center justify-center text-brand-500 text-xl">
+                        <i class="fa-solid fa-envelope"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs text-slate-500 uppercase tracking-widest mb-1">Primary Email</p>
+                        <a href="mailto:aaravsinghas1234@gmail.com" class="text-lg font-bold hover:text-brand-500 transition-colors">aaravsinghas1234@gmail.com</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+</div>
+
+<!-- ========================================== -->
+<!-- PDF PRINT RESUME LAYOUT (ONLY VISIBLE ON PRINT) -->
+<!-- ========================================== -->
+<div class="print-only print-page">
+    
+    <div class="print-header">
+        <h1 style="font-size: 24pt; font-weight: 800; color: #1e1b4b; text-transform: uppercase; margin-bottom: 5px;">Aarav Singh</h1>
+        <p style="font-size: 11pt; color: #4338ca; font-weight: bold;">B. Tech. CS | Maharaja Agrasen Institute of Technology (GGSIPU) 2024-2028</p>
+        <p style="font-size: 10pt; margin-top: 5px; font-family: monospace;">
+            <strong>Email:</strong> aaravsinghas1234@gmail.com | <strong>Location:</strong> Delhi/NCR
+        </p>
+    </div>
+
+    <div class="print-section">
+        <div class="print-title">Career Objective</div>
+        <p>Motivated Computer Science Engineering student with hands-on experience in web development & strong foundations in programming. Seeking to leverage technical skills, leadership experience, & problem-solving ability to contribute effectively in internship roles and industry projects.</p>
+    </div>
+
+    <div class="print-section">
+        <div class="print-title">Education</div>
+        <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 10pt;">
+            <tr style="border-bottom: 1px solid #ccc;">
+                <th style="padding: 5px 0;">Year</th>
+                <th style="padding: 5px 0;">Qualification</th>
+                <th style="padding: 5px 0;">Institute</th>
+                <th style="padding: 5px 0;">%/CGPA</th>
+            </tr>
+            <tr>
+                <td style="padding: 5px 0;">2024-2028</td>
+                <td>B.Tech (CS)</td>
+                <td>Maharaja Agrasen Institute of Technology (GGSIPU)</td>
+                <td>7.4 (1st Yr)</td>
+            </tr>
+            <tr>
+                <td style="padding: 5px 0;">2024</td>
+                <td>Class XII (CBSE)</td>
+                <td>Delhi Public School, Rajnagar</td>
+                <td>83%</td>
+            </tr>
+            <tr>
+                <td style="padding: 5px 0;">2022</td>
+                <td>Class X (CBSE)</td>
+                <td>Delhi Public School, Rajnagar</td>
+                <td>91%</td>
+            </tr>
+        </table>
+    </div>
+
+    <div class="print-section">
+        <div class="print-title">Internship</div>
+        <div style="margin-bottom: 10px;">
+            <div style="display: flex; justify-content: space-between; font-weight: bold;">
+                <span>Web Development Intern - Cantilever</span>
+                <span>(2025 - Present)</span>
+            </div>
+            <ul style="margin-top: 5px; padding-left: 20px;">
+                <li>Developing and maintaining web components using HTML, CSS, and JavaScript.</li>
+                <li>Collaborating with senior developers on client-focused projects.</li>
+                <li>Gaining hands-on exposure to modern web frameworks and real-world project cycles.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="print-section">
+        <div class="print-title">Positions of Responsibility</div>
+        <div style="margin-bottom: 10px;">
+            <div style="display: flex; justify-content: space-between; font-weight: bold;">
+                <span>Executive (Content Department) - CSI Innowave Society</span>
+                <span>(2025 - Present)</span>
+            </div>
+            <ul style="margin-top: 5px; padding-left: 20px;">
+                <li>Create & Curate Content: Write posts, articles, captions, and multimedia content.</li>
+                <li>Support Events & Campaigns: Develop promotional material, scripts, and write-ups.</li>
+                <li>Maintain Quality & Analyze Impact: Ensure content aligns with society's voice, proofread for quality.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="print-section">
+        <div class="print-title">Skills</div>
+        <ul style="margin-top: 5px; padding-left: 20px;">
+            <li><strong>Programming:</strong> Java, C, C++, Python, HTML</li>
+            <li><strong>Core Skills:</strong> Web Development, Data Analytics (certified)</li>
+            <li><strong>Soft Skills:</strong> Leadership, Teamwork, Communication, Decisiveness, Problem Solving</li>
+            <li><strong>Languages:</strong> Hindi, English, Sanskrit</li>
+        </ul>
+    </div>
+
+    <div class="print-section">
+        <div class="print-title">Achievements & Extra-Curriculars</div>
+        <ul style="margin-top: 5px; padding-left: 20px;">
+            <li><strong>Competitions:</strong> Hackathon Participation: Applied web development & problem-solving skills (2025)</li>
+            <li><strong>Certifications:</strong> Deloitte: Data Analytics Simulation (2025)</li>
+            <li><strong>Certifications:</strong> Deloitte: Technology Consulting Simulation (2025)</li>
+        </ul>
+    </div>
+</div>
+
+<!-- Scripts -->
+<script>
+    // --- Theme Toggle Logic ---
+    function toggleTheme() {
+        const html = document.documentElement;
+        const icon = document.getElementById('theme-icon');
+        if (html.classList.contains('dark')) {
+            html.classList.remove('dark');
+            icon.classList.remove('fa-moon');
+            icon.classList.add('fa-sun');
+        } else {
+            html.classList.add('dark');
+            icon.classList.remove('fa-sun');
+            icon.classList.add('fa-moon');
+        }
+        initCanvas(); // Redraw canvas for new theme colors
+    }
+
+    // --- Interactive Terminal Logic ---
+    const terminalInput = document.getElementById('terminalInput');
+    const terminalBody = document.getElementById('terminalBody');
+
+    const commands = {
+        'help': 'Available commands: about, education, skills, experience, clear',
+        'about': 'Aarav Singh: Motivated CS student with hands-on web development experience.',
+        'education': 'B.Tech CS @ MAIT (7.4 CGPA), Class XII @ DPS Rajnagar (83%)',
+        'skills': 'Java, C++, Python, Web Dev, HTML, CSS, Data Analytics.',
+        'experience': 'Intern @ Cantilever (Web Dev), Executive @ CSI Innowave.',
+        'clear': 'CLEAR'
+    };
+
+    terminalInput.addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') {
+            const cmd = this.value.trim().toLowerCase();
+            this.value = '';
+            
+            // Print user command
+            const cmdDiv = document.createElement('div');
+            cmdDiv.innerHTML = `<span class="text-emerald-400">aarav@mait:~$</span> ${cmd}`;
+            terminalBody.appendChild(cmdDiv);
+
+            // Process command
+            const responseDiv = document.createElement('div');
+            responseDiv.className = 'text-slate-300 ml-4';
+            
+            if (cmd === '') return;
+            else if (cmd === 'clear') {
+                terminalBody.innerHTML = '';
+            } else if (commands[cmd]) {
+                responseDiv.innerText = commands[cmd];
+                terminalBody.appendChild(responseDiv);
+            } else {
+                responseDiv.innerHTML = `<span class="text-rose-400">Command not found: ${cmd}. Type 'help'.</span>`;
+                terminalBody.appendChild(responseDiv);
+            }
+            
+            terminalBody.scrollTop = terminalBody.scrollHeight;
+        }
+    });
+
+    // --- Skill Filter Logic ---
+    function filterSkills(category) {
+        const cards = document.querySelectorAll('.skill-card');
+        cards.forEach(card => {
+            if (category === 'all' || card.getAttribute('data-cat') === category) {
+                card.style.display = 'flex';
+            } else {
+                card.style.display = 'none';
+            }
+        });
+    }
+
+    // --- Interactive Canvas Background ---
+    let canvas, ctx, particles = [];
+    
+    function initCanvas() {
+        canvas = document.getElementById('interactiveCanvas');
+        ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        
+        const isDark = document.documentElement.classList.contains('dark');
+        const pColor = isDark ? 'rgba(99, 102, 241, 0.15)' : 'rgba(99, 102, 241, 0.2)';
+        const lColor = isDark ? 'rgba(99, 102, 241, 0.05)' : 'rgba(99, 102, 241, 0.1)';
+
+        particles = [];
+        const numParticles = window.innerWidth < 768 ? 40 : 80;
+        
+        for(let i = 0; i < numParticles; i++) {
+            particles.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                vx: (Math.random() - 0.5) * 0.5,
+                vy: (Math.random() - 0.5) * 0.5,
+                radius: Math.random() * 2 + 1
+            });
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            for(let i = 0; i < particles.length; i++) {
+                let p = particles[i];
+                p.x += p.vx;
+                p.y += p.vy;
+                
+                if(p.x < 0 || p.x > canvas.width) p.vx *= -1;
+                if(p.y < 0 || p.y > canvas.height) p.vy *= -1;
+                
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                ctx.fillStyle = pColor;
+                ctx.fill();
+                
+                for(let j = i + 1; j < particles.length; j++) {
+                    let p2 = particles[j];
+                    let dist = Math.sqrt(Math.pow(p.x - p2.x, 2) + Math.pow(p.y - p2.y, 2));
+                    
+                    if(dist < 120) {
+                        ctx.beginPath();
+                        ctx.moveTo(p.x, p.y);
+                        ctx.lineTo(p2.x, p2.y);
+                        ctx.strokeStyle = lColor;
+                        ctx.stroke();
+                    }
+                }
+            }
+            requestAnimationFrame(animate);
+        }
+        animate();
+    }
+
+    window.addEventListener('resize', initCanvas);
+    window.onload = initCanvas;
+</script>
+
+</body>
+</html>
